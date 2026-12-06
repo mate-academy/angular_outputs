@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { StatusCard } from '../../features/dashboard/dashboard';
+import { StatusCard, StatusCardId } from '../../features/dashboard/dashboard';
 
 @Component({
   selector: 'app-card',
@@ -8,5 +8,11 @@ import { StatusCard } from '../../features/dashboard/dashboard';
   styleUrl: './card.scss',
 })
 export class Card {
- readonly card = input.required<StatusCard>();
+  readonly card = input.required<StatusCard>();
+  readonly selected = output<StatusCardId>();
+
+
+  selectCard(): void {
+    this.selected.emit(this.card().id);
+  }
 }

@@ -1,8 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { Card } from '../../shared/card/card';
 
+export type StatusCardId =
+  | 'total-missions'
+  | 'active-missions'
+  | 'open-incidents'
+  | 'critical-incidents';
+
 export interface StatusCard {
-  id: string;
+  id: StatusCardId;
   title: string;
   value: number;
 }
@@ -15,6 +21,12 @@ export interface StatusCard {
 })
 export class Dashboard {
   protected readonly greeting = signal('Good morning, Commander!');
+
+  selectedCardId = signal<StatusCardId | null>(null);
+
+  selectCard(cardId: StatusCardId): void {
+    this.selectedCardId.set(cardId);
+  }
 
   totalMissions: StatusCard = {
     id: 'total-missions',
